@@ -1,21 +1,21 @@
 app = "hominem-labs"
-primary_region = "sjc"
+primary_region = "ams"
 
 [build]
 dockerfile = "Dockerfile"
 
 [env]
 HOMINEM_API_URL = "https://api.ponti.io"
-HOMINEM_INTERNAL_API_URL = "http://hominem-api.internal:4040"
+HOMINEM_INTERNAL_API_URL = "http://hominem-api-eu.internal:4040"
 NODE_ENV = "production"
 PORT = "3000"
 
 [http_service]
 internal_port = 3000
 force_https = true
-auto_stop_machines = false
+auto_stop_machines = "suspend"
 auto_start_machines = true
-min_machines_running = 1
+min_machines_running = 0
 
 [[http_service.checks]]
 interval = "15s"
