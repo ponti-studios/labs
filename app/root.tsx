@@ -101,7 +101,9 @@ export default function App() {
   const isTheatreExperiment = location.pathname === "/experiments/theatre-management";
   const isGlassExperiment = location.pathname === "/experiments/glass";
   const isProjects = location.pathname === "/projects";
-  const isProjectDetail = location.pathname.startsWith("/projects/");
+  // Product pages live at the top level, one per product.
+  const isProduct = location.pathname === "/thames";
+  const isProjectDetail = location.pathname.startsWith("/projects/") || isProduct;
   const isStorefront =
     location.pathname === "/" ||
     isLocalBusiness ||

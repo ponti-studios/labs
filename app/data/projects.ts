@@ -28,6 +28,8 @@ export type ProjectMetadata = {
   screenshotShape?: "portrait";
   /** Wrap native phone screenshots in the reusable CSS iPhone frame. */
   screenshotFrame?: "iphone";
+  /** Set when the product has its own page; the Lab links there and /projects/<slug> redirects. */
+  page?: string;
   /** A short silent clip shown first in the phone rail; `still` shows until the clip can play. */
   video?: { src: string; webm: string; still: string; label: string };
   /**
@@ -104,6 +106,7 @@ const omiro: Project = {
 const thames: Project = {
   ...t.projects.entries.thames,
   slug: "thames",
+  page: "/thames",
   category: "product",
   tech: ["TypeScript", "React Native", "SwiftUI", "iOS", "watchOS"],
   status: "development",
@@ -127,16 +130,36 @@ const thames: Project = {
     title: "Customize your assistant",
     intro: "Every setting is a short sheet. Change one and the next reply follows it.",
     items: [
-      { shot: "settings", title: "Settings", note: "Six rows, and every choice below lives behind one." },
+      {
+        shot: "settings",
+        title: "Settings",
+        note: "Six rows, and every choice below lives behind one.",
+      },
       { shot: "replies", title: "Replies", note: "Style, length and model, plus web search." },
-      { shot: "style", title: "Style", note: "A thinking partner, a warm friend or a straight talker." },
+      {
+        shot: "style",
+        title: "Style",
+        note: "A thinking partner, a warm friend or a straight talker.",
+      },
       { shot: "length", title: "Length", note: "Brief, standard or a deep dive." },
       { shot: "model", title: "Model", note: "Five models, each with its price in plain view." },
-      { shot: "voice", title: "Voice", note: "Pick a speech model and voice, and choose sound cues." },
+      {
+        shot: "voice",
+        title: "Voice",
+        note: "Pick a speech model and voice, and choose sound cues.",
+      },
       { shot: "voices", title: "Voice picker", note: "Hear any voice before you choose it." },
       { shot: "memory", title: "Memory", note: "Remembering you is off until you turn it on." },
-      { shot: "devices", title: "Devices", note: "Apple Watch, audio input and output, and the Watch orb colors." },
-      { shot: "privacy", title: "Privacy", note: "Diagnostics are yours to turn on. History stays on your iPhone." },
+      {
+        shot: "devices",
+        title: "Devices",
+        note: "Apple Watch, audio input and output, and the Watch orb colors.",
+      },
+      {
+        shot: "privacy",
+        title: "Privacy",
+        note: "Diagnostics are yours to turn on. History stays on your iPhone.",
+      },
     ],
   },
 };

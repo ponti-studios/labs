@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { Link, useLoaderData } from "react-router";
-import { useEffect, useRef, useState } from "react";
+import { Link, redirect, useLoaderData } from "react-router";
+import { useRef } from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { BOOK_CALL_URL } from "~/data/studio";
 import { pageMeta, projectOgImage } from "~/lib/seo";
@@ -15,45 +15,11 @@ import { t } from "~/translations";
 
 const copy = t.projects;
 
-type ProjectVideo = NonNullable<(typeof projects)[number]["video"]>;
-
-/** Shows the still straight away; the clip fades in over it once it can play. */
-function VideoSlot({ video }: { video: ProjectVideo }) {
-  const clip = useRef<HTMLVideoElement>(null);
-  const [ready, setReady] = useState(false);
-
-  // The clip can be ready before React hydrates, so look once on mount as well as listening.
-  useEffect(() => {
-    if (clip.current && clip.current.readyState >= 3) setReady(true);
-  }, []);
-
-  return (
-    <div className="sf-project-screenshot iphone-frame">
-      <div className="sf-video-stack">
-        <img src={video.still} alt={video.label} width={660} height={1434} decoding="async" />
-        <video
-          ref={clip}
-          className={ready ? "ready" : undefined}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-label={video.label}
-          onCanPlay={() => setReady(true)}
-        >
-          <source src={video.webm} type="video/webm" />
-          <source src={video.src} type="video/mp4" />
-        </video>
-      </div>
-    </div>
-  );
-}
-
 export async function loader({ params }: LoaderFunctionArgs) {
   const index = projects.findIndex((candidate) => candidate.slug === params.slug);
   if (index < 0) throw new Response("Not Found", { status: 404 });
   const project = projects[index];
+  if (project.page) throw redirect(project.page, 301);
   const next = projects[(index + 1) % projects.length];
   return { project, next };
 }
@@ -169,7 +135,6 @@ export default function ProjectDetail() {
               .filter(Boolean)
               .join(" ")}
           >
-            {project.video ? <VideoSlot video={project.video} /> : null}
             {screenshots.map((src, index) => (
               <a
                 key={src}
@@ -193,33 +158,6 @@ export default function ProjectDetail() {
               </a>
             ))}
           </div>
-        </section>
-      ) : null}
-
-      {project.customize ? (
-        <section className="sf-wrap sf-customize" aria-labelledby="sf-customize-title">
-          <h2 className="sf-h2" id="sf-customize-title">
-            {project.customize.title}
-          </h2>
-          <p className="sf-customize-intro">{project.customize.intro}</p>
-          <ul className="sf-customize-grid">
-            {project.customize.items.map((item) => (
-              <li key={item.shot} className="sf-customize-item">
-                <div className="sf-customize-phone">
-                  <img
-                    src={`/screenshots/customize/${item.shot}.webp`}
-                    alt={`${project.name} ${item.title} screen`}
-                    width={660}
-                    height={1434}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.note}</p>
-              </li>
-            ))}
-          </ul>
         </section>
       ) : null}
 
@@ -269,7 +207,11 @@ export default function ProjectDetail() {
 
       <section className="sf-wrap sf-project-next">
         <h2 className="sf-h2">{copy.page.nextProject}</h2>
-        <Link to={`/projects/${next.slug}`} prefetch="intent" className="sf-project-next-row">
+        <Link
+          to={next.page ?? `/projects/${next.slug}`}
+          prefetch="intent"
+          className="sf-project-next-row"
+        >
           <span className="sf-project-next-name">{next.name}</span>
           <span className="sf-project-next-summary">{next.shortDescription}</span>
           <ArrowRight aria-hidden="true" className="sf-project-row-arrow" />

@@ -27,4 +27,3 @@ docker-compose*.yml
 .dockerignore
 *.js.map
 *.ts.map
-sites

@@ -79,7 +79,7 @@ export default function Projects() {
               {section.projects.map((project) => (
                 <RevealItem key={project.slug}>
                   <ProjectRow
-                    href={`/projects/${project.slug}`}
+                    href={project.page ?? `/projects/${project.slug}`}
                     name={project.name}
                     description={project.shortDescription}
                     logo={project.logo}
