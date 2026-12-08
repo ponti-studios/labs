@@ -243,9 +243,9 @@ export const STUDIO_TRANSLATIONS_EN = {
       finance: {
         name: "Finance MCP",
         shortDescription:
-          "Your money, queryable by the AI you already use. No dashboard to log into, no vendor holding the history.",
+          "Your money, queryable by the AI you already use. A simple ledger when you want to look, and no vendor holding the history.",
         solution:
-          "Retire the interface. Finance is now an MCP server on the Hominem API, so the assistant you already talk to is the front end, and the ledger stays in a database you control.",
+          "Move the front door. Finance is now an MCP server on the Hominem API, so you ask the assistant you already talk to, tidy up in a small web app, and keep the ledger in a database you control.",
         problem:
           "Finance apps keep your history inside their interface and their business. When Mint shut down, years of categorized spending went with it. A web app I built myself had the same flaw in a smaller form: the data was only reachable through screens I had to maintain.",
         keyFeatures: [
