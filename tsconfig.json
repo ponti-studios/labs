@@ -52,7 +52,6 @@
     "app/routes/api.search.ts",
     "app/components/VectorSearch.tsx",
     "app/lib/semantic-search.ts",
-    "coverage/**/*",
-    "sites/**/*"
+    "coverage/**/*"
   ]
 }

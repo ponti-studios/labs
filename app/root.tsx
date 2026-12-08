@@ -101,7 +101,9 @@ export default function App() {
   const isTheatreExperiment = location.pathname === "/experiments/theatre-management";
   const isGlassExperiment = location.pathname === "/experiments/glass";
   const isProjects = location.pathname === "/projects";
-  const isProjectDetail = location.pathname.startsWith("/projects/");
+  // Product pages live at the top level, one per product.
+  const isProduct = location.pathname === "/thames";
+  const isProjectDetail = location.pathname.startsWith("/projects/") || isProduct;
   const isStorefront =
     location.pathname === "/" ||
     isLocalBusiness ||
@@ -318,7 +320,9 @@ export default function App() {
       )}
       <main
         className={cn(
-          isStorefront ? "storefront-main" : "mx-auto flex w-full max-w-7xl flex-1 flex-col px-4",
+          isStorefront
+            ? "storefront-main"
+            : "mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-4",
         )}
       >
         <Outlet />

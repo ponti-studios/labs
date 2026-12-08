@@ -1,7 +1,5 @@
 @import "tailwindcss";
-@import "@ponti-studios/ui/styles.css";
-
-@source "../node_modules/@ponti-studios/ui/src";
+@import "@ponti-studios/ui";
 
 /*
  * Monochrome identity — black, white, and gray only. Overrides the raw token
@@ -118,11 +116,39 @@
   }
 }
 
+/* Page-wide basics. @ponti-studios/ui stopped setting these, so labs does. */
+@layer base {
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  *:focus {
+    outline: none;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+  label {
+    color: var(--color-foreground);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+}
+
 /*
- * Global heading scale — @ponti-studios/ui's base layer already sets
- * font-family, font-weight: 600, and letter-spacing: tracking-tight for
- * h1-h6. This fills in the missing piece (size/line-height/margin) with
- * defaults tuned to how headings are actually used across the app: h1 as
+ * Global heading scale for h1-h6: family, weight and tracking, plus size and
+ * line-height defaults tuned to how headings are actually used across the app: h1 as
  * a page title, h2 as a section header, h3/h4/h5 as nested subheads and
  * card/list titles. Routes should rely on these instead of re-declaring
  * text-size + font-weight + tracking on every heading; only add a
@@ -132,6 +158,16 @@
  * heading continues to win.
  */
 @layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+  }
   h1 {
     font-size: var(--text-3xl);
     line-height: 1.2;
