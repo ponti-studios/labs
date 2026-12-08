@@ -320,7 +320,9 @@ export default function App() {
       )}
       <main
         className={cn(
-          isStorefront ? "storefront-main" : "mx-auto flex w-full max-w-7xl flex-1 flex-col px-4",
+          isStorefront
+            ? "storefront-main"
+            : "mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-4",
         )}
       >
         <Outlet />
