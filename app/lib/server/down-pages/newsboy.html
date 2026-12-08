@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsboy is taking a breather</title>
+<meta name="description" content="Newsboy is temporarily down while our host recovers from a security incident. Back soon.">
+<meta name="theme-color" content="#f7f1e2">
+<link rel="icon" href="/down/newsboy/favicon.ico">
+<style>
+  :root {
+    --page: #f7f1e2;
+    --card: #fffdf7;
+    --ink: #17130d;
+    --muted: rgba(23, 19, 13, 0.62);
+    --border: rgba(23, 19, 13, 0.14);
+    --absent-bg: #141414;
+    --absent-text: #f5f1e6;
+    --present-bg: #e7a73a;
+    --present-text: #201404;
+    --correct-bg: #ec2166;
+    --correct-text: #fff;
+    --correct-shadow: rgba(23, 19, 13, 0.4);
+    --tile: clamp(46px, calc(17.5vw - 6px), 68px);
+    --gap: clamp(6px, 2vw, 10px);
+    --radius: clamp(9px, 2.6vw, 15px);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;
+    background: var(--page); color: var(--ink);
+    font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { width: 100%; max-width: 30rem; text-align: center; }
+  .logo { display: block; width: min(100%, 360px); height: auto; margin: 0 auto 28px; }
+  .grid { display: grid; gap: var(--gap); justify-content: center; margin-bottom: 28px; }
+  .row { display: grid; grid-template-columns: repeat(5, var(--tile)); gap: var(--gap); }
+  .tile {
+    display: grid; place-items: center; width: var(--tile); height: var(--tile);
+    border-radius: var(--radius); border: 2px solid transparent;
+    font-size: clamp(1.2rem, calc(var(--tile) * 0.42), 1.7rem); font-weight: 800; text-transform: uppercase; line-height: 1;
+    animation: flip 480ms ease-out both; animation-delay: calc(var(--i) * 110ms);
+  }
+  .absent { background: var(--absent-bg); color: var(--absent-text); }
+  .present { background: var(--present-bg); color: var(--present-text); }
+  .correct {
+    background: var(--correct-bg); color: var(--correct-text); font-weight: 900;
+    text-shadow: -.5px -.5px 0 var(--correct-shadow), .5px -.5px 0 var(--correct-shadow),
+                 -.5px .5px 0 var(--correct-shadow), .5px .5px 0 var(--correct-shadow);
+  }
+  .empty { background: var(--card); border-color: var(--border); }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; }
+  p { margin: 0 0 10px; color: var(--muted); }
+  @keyframes flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .tile { animation: none; } }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #15110b; --card: #221d14; --ink: #f6f0e0; --muted: rgba(246, 240, 224, 0.66);
+      --border: rgba(246, 240, 224, 0.16); --absent-bg: #2b2720;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/down/newsboy/newsboy-logo.webp" width="360" height="120" alt="Newsboy">
+  <div class="grid" role="img" aria-label="Extra, extra">
+    <div class="row" aria-hidden="true">
+      <span class="tile absent" style="--i:0">E</span>
+      <span class="tile present" style="--i:1">X</span>
+      <span class="tile absent" style="--i:2">T</span>
+      <span class="tile absent" style="--i:3">R</span>
+      <span class="tile present" style="--i:4">A</span>
+    </div>
+    <div class="row" aria-hidden="true">
+      <span class="tile correct" style="--i:5">E</span>
+      <span class="tile correct" style="--i:6">X</span>
+      <span class="tile correct" style="--i:7">T</span>
+      <span class="tile correct" style="--i:8">R</span>
+      <span class="tile correct" style="--i:9">A</span>
+    </div>
+  </div>
+  <h1>The game is down for now</h1>
+  <p>Our hosting provider is dealing with a security incident, so Newsboy is offline until they're back up.</p>
+  <p>We'll be back as soon as we can. Thanks for your patience.</p>
+</main>
+</body>
+</html>

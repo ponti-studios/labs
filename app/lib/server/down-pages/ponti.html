@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponti Studios is taking a breather</title>
+<meta name="description" content="Ponti Studios is temporarily offline while our host recovers from a security incident. Back soon.">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4efe6;
+    --ink: #1b1a17;
+    --muted: #6d675c;
+    --line: #d9d1c0;
+    --accent: #c8452b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14130f; --ink: #f1ebdd; --muted: #a39b8a; --line: #34312a; --accent: #ee6a4d; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+    display: flex; flex-direction: column; min-height: 100vh; padding: 0 clamp(20px, 5vw, 56px);
+  }
+  header, footer {
+    display: flex; justify-content: space-between; gap: 16px;
+    font: 500 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    padding: 22px 0;
+  }
+  header { border-bottom: 1px solid var(--line); }
+  footer { border-top: 1px solid var(--line); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: pulse 2.4s ease-in-out infinite; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8vh 0; max-width: 1100px; }
+  h1 {
+    font-weight: 400; letter-spacing: -.04em; line-height: .9;
+    font-size: clamp(64px, 17vw, 220px);
+  }
+  h1 em { color: var(--accent); font-style: italic; }
+  p { margin-top: clamp(20px, 4vh, 36px); max-width: 34em; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.45; }
+  p + p { margin-top: 12px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+</style>
+</head>
+<body>
+<header><span><span class="dot"></span>Offline for now</span><span>Ponti Studios</span></header>
+<main>
+  <h1>Be right<br><em>back.</em></h1>
+  <p>Our hosting provider is dealing with a security incident, so we've pulled everything offline until it's sorted.</p>
+  <p>We'll be back as soon as we can. Thanks for your patience.</p>
+</main>
+<footer><span>ponti.io</span><span>Status 503</span></footer>
+</body>
+</html>
