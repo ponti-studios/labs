@@ -78,10 +78,18 @@ const experimentRoutes = [
   route("/health/api/medication-schedule", "routes/health/api.medication-schedule.ts"),
 ] satisfies RouteConfig;
 
+const downRoutes = [
+  // "We're down" pages hosted by Labs (see docs/operations/deployment-and-routing.md).
+  route("/down/ponti", "routes/down.ponti.ts"),
+  route("/down/api", "routes/down.api.ts"),
+  route("/down/newsboy", "routes/down.newsboy.ts"),
+] satisfies RouteConfig;
+
 export default [
   ...homeRoutes,
   ...studioRoutes,
   ...apiRoutes,
   ...featureRoutes,
   ...experimentRoutes,
+  ...downRoutes,
 ] satisfies RouteConfig;

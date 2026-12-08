@@ -70,6 +70,29 @@ with an app-scoped `FLY_API_TOKEN`. `fly.toml` selects the existing
 `hominem-labs` Fly app. Newsboy's independent repository owns its own Docker
 build and deployment configuration.
 
+### Down pages (Labs-hosted)
+
+The "we're down" pages live in Labs, not on Cloudflare Workers. They moved
+here from the standalone `hominem-down-pages` Workers so a Cloudflare exit
+doesn't strand them. Source of truth is this repo:
+
+| Route | Page | Behaviour (mirrors the old Workers) |
+| --- | --- | --- |
+| `/down/ponti` | `ponti.io` notice | 503 + `Retry-After: 3600`, `no-store` |
+| `/down/api` | `api.ponti.io` notice | Browsers get the HTML 503; everything else gets a 503 JSON body (`service_unavailable`) with open CORS; `OPTIONS` → 204 |
+| `/down/newsboy` | `newsboy.ponti.io` notice | Static HTML, 200 |
+
+HTML lives in `app/lib/server/down-pages/*.html` (imported raw by
+`app/routes/down.*.ts`); Newsboy's logo/favicon are static files under
+`public/down/newsboy/`. Covered by `app/routes/down.test.ts`.
+
+Labs serving `/down/*` only helps while Labs itself is up. To put a page in
+front of a host during an incident, point that host at the `hominem-labs` Fly
+app (hostname + cert on Fly, DNS at the registrar) and rewrite the path to
+the matching `/down/*` route, or fetch the page from Labs and serve it from
+whatever is still standing. Do not resurrect the Workers — if Cloudflare is
+the incident, they are part of it.
+
 ### Labs production origin
 
 Labs is served at `https://ponti.io` by the `hominem-labs` Fly app. The Fly
