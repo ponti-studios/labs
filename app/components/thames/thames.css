@@ -158,64 +158,13 @@
     animation-delay: var(--d, 0s);
   }
 
-  /* nav */
-  nav {
-    position: sticky;
-    top: var(--studio-header, 0px);
-    z-index: 30;
-    padding: env(safe-area-inset-top, 0px) 0 0;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--line);
-    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  }
-  nav .bar {
-    max-width: 1240px;
-    margin: auto;
-    height: 52px;
-    padding: 0 clamp(16px, 4vw, 48px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: 24px;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-  .logo canvas {
-    filter: saturate(2) brightness(0.7);
-    width: 22px;
-    height: 22px;
-  }
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    font-size: 14px;
-    color: var(--ink2);
-  }
-  .links a:hover {
-    color: var(--ink);
-  }
-  .links .btn {
-    height: 38px;
-    padding: 0 18px;
-    font-size: 11px;
-  }
-  @media (max-width: 720px) {
-    .links a.l {
-      display: none;
-    }
+  section[id] {
+    scroll-margin-top: var(--studio-header);
   }
 
   /* hero */
   .hero {
-    min-height: calc(100svh - 140px);
+    min-height: calc(100svh - var(--studio-header));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -296,7 +245,7 @@
   }
   .scrollhint {
     position: absolute;
-    bottom: 22px;
+    bottom: 88px;
     color: var(--ink3);
     font-size: 12px;
     letter-spacing: 0.1em;
@@ -1421,6 +1370,7 @@
     display: block;
   }
   footer {
+    margin-bottom: 80px;
     border-top: 1px solid var(--line);
     padding-block: 22px 32px;
     color: var(--ink3);
@@ -1645,5 +1595,26 @@
   }
   50% {
     height: 15px;
+  }
+}
+
+/* the dock wears the same paper as the page */
+.thamesDock {
+  --color-card: var(--sf-card);
+  --color-popover: var(--sf-card);
+  --color-secondary: var(--sf-warm);
+  --color-border: var(--sf-line);
+  --color-foreground: var(--sf-ink);
+  --color-muted-foreground: var(--sf-muted);
+  --color-background: var(--sf-paper);
+  --border-default: var(--sf-line);
+}
+.thamesDock canvas {
+  filter: saturate(2) brightness(0.7);
+}
+@media (max-width: 360px) {
+  /* five icons and the button don't quite fit the smallest phones at full size */
+  .thamesDock a[aria-label] {
+    width: 2.5rem;
   }
 }
