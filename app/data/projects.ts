@@ -28,6 +28,17 @@ export type ProjectMetadata = {
   screenshotShape?: "portrait";
   /** Wrap native phone screenshots in the reusable CSS iPhone frame. */
   screenshotFrame?: "iphone";
+  /** A short silent clip shown first in the phone rail; `still` shows until the clip can play. */
+  video?: { src: string; webm: string; still: string; label: string };
+  /**
+   * A "customize" section: one phone screenshot per setting. The shots come from
+   * Thames/scripts/capture-settings.sh into public/screenshots/customize/<shot>.webp.
+   */
+  customize?: {
+    title: string;
+    intro: string;
+    items: { shot: string; title: string; note: string }[];
+  };
 };
 
 export type Project = ProjectMetadata & (typeof t.projects.entries)[ProjectSlug];
@@ -99,13 +110,35 @@ const thames: Project = {
   github: "https://github.com/charlesponti/Thames",
   logo: "/experiments/logo.thames.500x500.webp",
   screenshots: [
-    "/screenshots/thames-talk.webp",
+    "/screenshots/thames-listening.webp",
     "/screenshots/thames-conversation.webp",
-    "/screenshots/thames-history.webp",
+    "/screenshots/thames-settings.webp",
     "/screenshots/thames-voice.webp",
   ],
   screenshotShape: "portrait",
   screenshotFrame: "iphone",
+  video: {
+    src: "/videos/thames-ribbon.mp4",
+    webm: "/videos/thames-ribbon.webm",
+    still: "/screenshots/thames-speaking.webp",
+    label: "Thames speaking: the orb stays home and a line through it carries the state",
+  },
+  customize: {
+    title: "Customize your assistant",
+    intro: "Every setting is a short sheet. Change one and the next reply follows it.",
+    items: [
+      { shot: "settings", title: "Settings", note: "Six rows, and every choice below lives behind one." },
+      { shot: "replies", title: "Replies", note: "Style, length and model, plus web search." },
+      { shot: "style", title: "Style", note: "A thinking partner, a warm friend or a straight talker." },
+      { shot: "length", title: "Length", note: "Brief, standard or a deep dive." },
+      { shot: "model", title: "Model", note: "Five models, each with its price in plain view." },
+      { shot: "voice", title: "Voice", note: "Pick a speech model and voice, and choose sound cues." },
+      { shot: "voices", title: "Voice picker", note: "Hear any voice before you choose it." },
+      { shot: "memory", title: "Memory", note: "Remembering you is off until you turn it on." },
+      { shot: "devices", title: "Devices", note: "Apple Watch, audio input and output, and the Watch orb colors." },
+      { shot: "privacy", title: "Privacy", note: "Diagnostics are yours to turn on. History stays on your iPhone." },
+    ],
+  },
 };
 
 const still: Project = {
@@ -218,7 +251,18 @@ const seme: Project = {
   ...t.projects.entries.seme,
   slug: "seme",
   category: "infrastructure",
-  tech: ["TypeScript", "Hono", "SQLite", "sqlite-vec", "React"],
+  tech: [
+    "TypeScript",
+    "Hono",
+    "SQLite",
+    "sqlite-vec",
+    "FTS5",
+    "Kysely",
+    "OpenRouter",
+    "Ollama",
+    "React",
+    "TanStack Start",
+  ],
   status: "active",
   github: "https://github.com/charlesponti/seme",
   screenshots: [

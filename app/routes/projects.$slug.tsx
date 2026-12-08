@@ -1,15 +1,54 @@
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { Link, useLoaderData } from "react-router";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { BOOK_CALL_URL } from "~/data/studio";
 import { pageMeta, projectOgImage } from "~/lib/seo";
-import { FinanceMcpDetails, FinanceMcpHero } from "~/components/projects/finance-mcp";
+import {
+  FinanceMcpDetails,
+  FinanceMcpHero,
+  FinanceRulingsDemo,
+} from "~/components/projects/finance-mcp";
 import { WaveformPreview } from "~/components/projects/waveform-preview";
 import { projects } from "~/data/projects";
 import { t } from "~/translations";
 
 const copy = t.projects;
+
+type ProjectVideo = NonNullable<(typeof projects)[number]["video"]>;
+
+/** Shows the still straight away; the clip fades in over it once it can play. */
+function VideoSlot({ video }: { video: ProjectVideo }) {
+  const clip = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+
+  // The clip can be ready before React hydrates, so look once on mount as well as listening.
+  useEffect(() => {
+    if (clip.current && clip.current.readyState >= 3) setReady(true);
+  }, []);
+
+  return (
+    <div className="sf-project-screenshot iphone-frame">
+      <div className="sf-video-stack">
+        <img src={video.still} alt={video.label} width={660} height={1434} decoding="async" />
+        <video
+          ref={clip}
+          className={ready ? "ready" : undefined}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label={video.label}
+          onCanPlay={() => setReady(true)}
+        >
+          <source src={video.webm} type="video/webm" />
+          <source src={video.src} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+}
 
 export async function loader({ params }: LoaderFunctionArgs) {
   const index = projects.findIndex((candidate) => candidate.slug === params.slug);
@@ -130,6 +169,7 @@ export default function ProjectDetail() {
               .filter(Boolean)
               .join(" ")}
           >
+            {project.video ? <VideoSlot video={project.video} /> : null}
             {screenshots.map((src, index) => (
               <a
                 key={src}
@@ -153,6 +193,33 @@ export default function ProjectDetail() {
               </a>
             ))}
           </div>
+        </section>
+      ) : null}
+
+      {project.customize ? (
+        <section className="sf-wrap sf-customize" aria-labelledby="sf-customize-title">
+          <h2 className="sf-h2" id="sf-customize-title">
+            {project.customize.title}
+          </h2>
+          <p className="sf-customize-intro">{project.customize.intro}</p>
+          <ul className="sf-customize-grid">
+            {project.customize.items.map((item) => (
+              <li key={item.shot} className="sf-customize-item">
+                <div className="sf-customize-phone">
+                  <img
+                    src={`/screenshots/customize/${item.shot}.webp`}
+                    alt={`${project.name} ${item.title} screen`}
+                    width={660}
+                    height={1434}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.note}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 
@@ -197,6 +264,8 @@ export default function ProjectDetail() {
           </div>
         </section>
       ) : null}
+
+      {project.showcase === "finance-mcp" ? <FinanceRulingsDemo /> : null}
 
       <section className="sf-wrap sf-project-next">
         <h2 className="sf-h2">{copy.page.nextProject}</h2>
