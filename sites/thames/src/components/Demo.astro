@@ -1,0 +1,35 @@
+<section class="pad" id="demo">
+  <div class="wrap demo">
+    <div class="side">
+      <div class="eyebrow rv">Try it</div>
+      <h2 class="rv">Say something.</h2>
+    </div>
+    <div class="rv" style="--d:.1s">
+      <div class="phone plus" id="demoPhone">
+        <div class="notch"></div>
+        <div class="scr hist" id="scrHist">
+          <h3>History</h3>
+          <div class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Search conversations</div>
+          <div class="hlist" id="hList"></div>
+        </div>
+        <div class="dim"></div>
+        <div class="scr conv" id="scrConv">
+          <div class="ph-hdr"><button class="glass" id="dBack" aria-label="History">‹</button><div class="cost" id="dCost">$0.000</div><button class="glass p" id="dNew" aria-label="New conversation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div class="pill" id="dPill"><i id="dDot"></i><span id="dPillT">Conversation</span></div>
+          <div class="fadeTop"></div>
+          <div class="thread" id="dThread" aria-live="polite"></div>
+        </div>
+        <div class="extras" id="dExtras"><div class="gl"><span id="dStatusT">Tap to send</span><span class="tm" id="dTime">0:00</span></div><button class="gl cancel" id="dCancel">Cancel</button></div>
+        <div class="dock" id="dDock">
+          <button class="orbBox await" id="dOrb" aria-label="Start a new conversation"><canvas id="oDock" width="400" height="400"></canvas></button>
+          <span class="dplus" aria-hidden="true">+</span>
+          <span class="dtext"><b id="dLbl">Ready</b><span class="dline" id="dHint">Tap to talk</span></span>
+        </div>
+        <button class="gl pausePill" id="dPause" aria-label="Pause"><svg id="dPauseG" width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><span class="tm" id="dPauseT">0:00</span></button>
+      </div>
+    </div>
+    <div class="below rv">
+      <div class="chipsWrap"><div class="chips" role="group" aria-label="What to say" id="chips"></div></div>
+    </div>
+  </div>
+</section>
