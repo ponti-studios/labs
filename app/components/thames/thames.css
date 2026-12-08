@@ -196,6 +196,24 @@
     width: 100%;
     padding: 40px 20px;
   }
+  /* a see-through patch of paper between the orb and the words, feathered so it has no edge */
+  .hero .wrap::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100%, 720px);
+    height: 460px;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--bg) 88%, transparent) 45%,
+      color-mix(in srgb, var(--bg) 65%, transparent) 70%,
+      transparent
+    );
+  }
   .hero .wrap > :not(.heroOrb) {
     position: relative;
     z-index: 1;
