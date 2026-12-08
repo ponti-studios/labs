@@ -5,8 +5,33 @@
   @media (max-width: 760px) {
     --studio-header: 68px;
   }
-  /* Layout: a single dark page like the app itself. Hero with the live dot sphere, a playable demo phone, the Watch and offline section, a "yours" section, then the invitation. System type tracked tight for the display lines, Fraunces italic only for the person's own words, as in the app. */
+  /* The page wears the studio's paper and type. Anything that is the product itself (phone, Watch,
+     Tube scene) keeps the app's own colors, set further down. */
   & {
+    --bg: var(--sf-paper);
+    --bg2: var(--sf-warm);
+    --card: var(--sf-card);
+    --raised: var(--sf-card);
+    --line: var(--sf-line);
+    --ink: var(--sf-ink);
+    --ink2: var(--sf-muted);
+    --ink3: var(--sf-muted);
+    --mint: var(--sf-ink);
+    --accent: var(--sf-brass);
+    --teal: #31748f;
+    --capsule: var(--sf-warm);
+    --listen: #9ccfd8;
+    --think: #f6c177;
+    --calm: var(--sf-brass);
+    --display: "Instrument Serif", serif;
+    --text: "Hanken Grotesk", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --serif: "Fraunces", ui-serif, "New York", Georgia, serif;
+    color-scheme: light;
+  }
+  .phone,
+  .watch,
+  .tubeTile {
     --bg: #191724;
     --bg2: #1c1a29;
     --card: #1f1d2e;
@@ -16,16 +41,13 @@
     --ink2: #908caa;
     --ink3: #6e6a86;
     --mint: #c4a7e7;
-    --teal: #31748f;
     --capsule: #2a2740;
-    --listen: #9ccfd8;
-    --think: #f6c177;
     --calm: #31748f;
-    --display:
-      -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
     --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    --serif: "Fraunces", ui-serif, "New York", Georgia, serif;
+    color: var(--ink);
     color-scheme: dark;
+    font-family: var(--text);
   }
   * {
     box-sizing: border-box;
@@ -54,7 +76,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--mint);
+    outline: 2px solid var(--accent, var(--mint));
     outline-offset: 3px;
     border-radius: 10px;
   }
@@ -67,15 +89,17 @@
   h3 {
     font-family: var(--display);
     margin: 0;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+    font-weight: 400;
   }
   .eyebrow {
     font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--mint);
-    font-weight: 600;
+    color: var(--accent);
+    font-weight: 500;
+    font-family: var(--mono);
   }
   .lede {
     color: var(--ink2);
@@ -91,18 +115,18 @@
     gap: 8px;
     height: 48px;
     padding: 0 24px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 16px;
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 13px;
     background: var(--mint);
-    color: #191724;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.3s ease;
+    color: var(--bg);
+    transition: opacity 0.2s ease;
+    font-family: var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .btn:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 0 6px rgba(196, 167, 231, 0.14);
+    opacity: 0.85;
   }
   .btn.ghost {
     background: transparent;
@@ -139,33 +163,32 @@
     position: sticky;
     top: var(--studio-header, 0px);
     z-index: 30;
-    padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0
-      max(16px, env(safe-area-inset-left, 0px));
+    padding: env(safe-area-inset-top, 0px) 0 0;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
   }
   nav .bar {
-    max-width: 1120px;
-    margin: 10px auto 0;
+    max-width: 1240px;
+    margin: auto;
     height: 52px;
-    border-radius: 26px;
-    padding: 0 8px 0 20px;
+    padding: 0 clamp(16px, 4vw, 48px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(28, 26, 41, 0.62);
-    backdrop-filter: blur(22px) saturate(1.4);
-    -webkit-backdrop-filter: blur(22px) saturate(1.4);
-    border: 1px solid rgba(255, 255, 255, 0.07);
   }
   .logo {
     font-family: var(--display);
-    font-weight: 700;
-    font-size: 18px;
+    font-weight: 400;
+    font-size: 24px;
     letter-spacing: -0.02em;
     display: flex;
     align-items: center;
     gap: 9px;
   }
   .logo canvas {
+    filter: saturate(2) brightness(0.7);
     width: 22px;
     height: 22px;
   }
@@ -182,7 +205,7 @@
   .links .btn {
     height: 38px;
     padding: 0 18px;
-    font-size: 14px;
+    font-size: 11px;
   }
   @media (max-width: 720px) {
     .links a.l {
@@ -203,15 +226,11 @@
     overflow: hidden;
   }
   .hero h1 {
-    font-weight: 700;
     font-size: clamp(46px, 9.4vw, 112px);
     line-height: 0.96;
   }
   .hero h1 span {
-    background: linear-gradient(90deg, #eb6f92, #f6c177, #f6c177, #9ccfd8, #31748f, #c4a7e7);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
   }
   .hero .lede {
     margin: 22px auto 0;
@@ -254,7 +273,7 @@
     width: 100%;
     height: 100%;
     display: block;
-    opacity: 0.5;
+    opacity: 0.85;
   }
   .hero .note {
     position: relative;
@@ -300,7 +319,6 @@
   }
   .head h2 {
     font-size: clamp(36px, 6.4vw, 76px);
-    font-weight: 700;
     line-height: 1;
   }
 
@@ -783,7 +801,6 @@
   }
   .demo h2 {
     font-size: clamp(36px, 5.4vw, 64px);
-    font-weight: 700;
     line-height: 1;
   }
   .below {
@@ -805,7 +822,7 @@
     bottom: 25%;
     width: 0;
     pointer-events: none;
-    box-shadow: 0 0 24px 14px color-mix(in srgb, var(--mint) 20%, transparent);
+    box-shadow: 0 0 24px 14px color-mix(in srgb, var(--accent) 20%, transparent);
     opacity: 0;
     transition: opacity 0.2s;
   }
@@ -875,9 +892,9 @@
     transform: translateY(-2px);
   }
   .chip[aria-pressed="true"] {
-    border-color: rgba(196, 167, 231, 0.45);
+    border-color: var(--accent);
     color: var(--mint);
-    background: var(--capsule);
+    background: var(--card);
   }
   .steps3 {
     color: var(--ink3);
@@ -1384,21 +1401,14 @@
   .end {
     text-align: center;
     padding-block: clamp(90px, 16vw, 200px);
-    background: radial-gradient(
-      ellipse closest-side at 50% 50%,
-      #21202e 0%,
-      rgba(31, 29, 46, 0.55) 45%,
-      rgba(31, 29, 46, 0.18) 75%,
-      rgba(25, 23, 36, 0) 100%
-    );
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 22px;
+    border-top: 1px solid var(--line);
   }
   .end h2 {
     font-size: clamp(42px, 8vw, 100px);
-    font-weight: 700;
     line-height: 0.98;
   }
   .end .orbS {

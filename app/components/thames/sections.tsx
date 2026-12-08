@@ -210,13 +210,7 @@ export function Offline() {
 
 export function Yours() {
   return (
-    <section
-      className="pad"
-      id="yours"
-      style={
-        { background: "linear-gradient(var(--bg), var(--bg2) 30%, var(--bg))" } as CSSProperties
-      }
-    >
+    <section className="pad" id="yours">
       <div className="wrap">
         <div className="head">
           <h2 className="rv">All yours.</h2>

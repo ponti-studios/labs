@@ -5,7 +5,7 @@ export function mountHero(scope, orbs) {
   const { makeOrb } = orbs;
   const reduce = prefersReducedMotion();
   const oHero = makeOrb($("oHero"), 760, 1.05);
-  makeOrb($("oLogo"), 90, 3.4);
+  makeOrb($("oLogo"), 60, 7);
   makeOrb($("oEnd"), 380, 1.5);
   oHero.mode = "speaking";
   setTimeout(() => {
