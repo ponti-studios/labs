@@ -155,6 +155,37 @@ export function FinanceMcpHero() {
   );
 }
 
+/** The web app demo. Sits last on the page, after the MCP story. */
+export function FinanceRulingsDemo() {
+  return (
+    <section className="sf-wrap sf-mcp-section" aria-labelledby="sf-mcp-rulings">
+      <p className="sf-mcp-eyebrow">In the web app</p>
+      <h2 className="sf-h2" id="sf-mcp-rulings">
+        File it once.
+      </h2>
+      <p className="sf-mcp-lede">
+        Put one charge in a category and the same merchant gets a suggestion from then on. Nothing
+        is filed until you say so.
+      </p>
+      <video
+        className="sf-mcp-video"
+        controls
+        muted
+        playsInline
+        preload="none"
+        poster="/videos/finance-rulings-poster.webp"
+        width={1920}
+        height={1080}
+        aria-label="Demo: file one transaction under a category, then accept the suggestions for the same merchant"
+      >
+        {/* AV1 first, since it's much smaller; H.264 for devices that can't decode it. */}
+        <source src="/videos/finance-rulings.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+        <source src="/videos/finance-rulings.mp4" type="video/mp4" />
+      </video>
+    </section>
+  );
+}
+
 export function FinanceMcpDetails() {
   return (
     <>
