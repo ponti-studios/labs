@@ -9,6 +9,15 @@ import {
   type EntryContext,
   type HandleErrorFunction,
 } from "react-router";
+import {
+  apiDownHandler,
+  getDownPageOverride,
+  newsboyDownResponse,
+  pontiDownResponse,
+} from "~/lib/server/down-pages";
+import apiHtml from "~/lib/server/down-pages/api.html?raw";
+import newsboyHtml from "~/lib/server/down-pages/newsboy.html?raw";
+import pontiHtml from "~/lib/server/down-pages/ponti.html?raw";
 
 export const instrumentations = [Sentry.createSentryServerInstrumentation()];
 
@@ -33,6 +42,14 @@ export default function handleRequest(
   responseHeaders: Headers,
   routerContext: EntryContext,
 ) {
+  // Incident kill-switch: DOWN_PAGE=ponti|api|newsboy short-circuits every
+  // request to that down page, before any rendering. Set it via Fly secrets
+  // (`flyctl secrets set DOWN_PAGE=api -a hominem-labs`), unset to restore.
+  const downPage = getDownPageOverride();
+  if (downPage === "ponti") return Promise.resolve(pontiDownResponse(request, pontiHtml));
+  if (downPage === "api") return Promise.resolve(apiDownHandler(request, apiHtml));
+  if (downPage === "newsboy") return Promise.resolve(newsboyDownResponse(newsboyHtml));
+
   return new Promise<Response>((resolve, reject) => {
     let shellRendered = false;
     const { pipe, abort } = renderToPipeableStream(

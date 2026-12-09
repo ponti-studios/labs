@@ -83,6 +83,8 @@ const downRoutes = [
   route("/down/ponti", "routes/down.ponti.ts"),
   route("/down/api", "routes/down.api.ts"),
   route("/down/newsboy", "routes/down.newsboy.ts"),
+  // Host-based catch-all: keep last. DNS-flipped api/newsboy hosts land here.
+  route("*", "routes/down.catchall.ts"),
 ] satisfies RouteConfig;
 
 export default [
