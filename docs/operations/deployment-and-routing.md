@@ -84,14 +84,26 @@ doesn't strand them. Source of truth is this repo:
 
 HTML lives in `app/lib/server/down-pages/*.html` (imported raw by
 `app/routes/down.*.ts`); Newsboy's logo/favicon are static files under
-`public/down/newsboy/`. Covered by `app/routes/down.test.ts`.
+`public/down-assets/newsboy/` (kept out of `public/down/` so the static
+server's directory redirect doesn't shadow the `/down/newsboy` route).
+Covered by `app/routes/down.test.ts`.
 
-Labs serving `/down/*` only helps while Labs itself is up. To put a page in
-front of a host during an incident, point that host at the `hominem-labs` Fly
-app (hostname + cert on Fly, DNS at the registrar) and rewrite the path to
-the matching `/down/*` route, or fetch the page from Labs and serve it from
-whatever is still standing. Do not resurrect the Workers — if Cloudflare is
-the incident, they are part of it.
+Labs serving `/down/*` only helps while Labs itself is up, so the routes
+double as host-based down pages for incident DNS flips:
+
+- **Catch-all (`routes/down.catchall.ts`, registered last):** when
+  `api.ponti.io` or `newsboy.ponti.io` DNS points at the `hominem-labs` Fly
+  app, every path on that host serves the matching down page. Other hosts
+  keep normal Labs 404 handling.
+- **`DOWN_PAGE` kill-switch (`app/entry.server.tsx`):** setting
+  `DOWN_PAGE=ponti|api|newsboy` (e.g. `flyctl secrets set DOWN_PAGE=ponti
+  -a hominem-labs`) short-circuits every request to that page before any
+  rendering. This is the `ponti.io` switch, since Labs itself owns that
+  host's routes. Unset the secret to restore normal serving.
+
+The operator procedure for flipping DNS/third-party records and rolling
+back lives in the `ponti-down-pages` skill. Do not resurrect the Workers —
+if Cloudflare is the incident, they are part of it.
 
 ### Labs production origin
 

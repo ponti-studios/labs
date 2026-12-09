@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { getDownPageOverride } from "~/lib/server/down-pages";
 import { action as apiAction, loader as apiLoader } from "./down.api";
+import { loader as catchAllLoader } from "./down.catchall";
 import { loader as newsboyLoader } from "./down.newsboy";
 import { loader as pontiLoader } from "./down.ponti";
 
@@ -31,8 +33,8 @@ describe("Labs-hosted down pages", () => {
 
     expect(response.status).toBe(200);
     expect(body).toContain("Newsboy is taking a breather");
-    expect(body).toContain("/down/newsboy/newsboy-logo.webp");
-    expect(body).toContain("/down/newsboy/favicon.ico");
+    expect(body).toContain("/down-assets/newsboy/newsboy-logo.webp");
+    expect(body).toContain("/down-assets/newsboy/favicon.ico");
   });
 
   it("serves the API down page as HTML to browsers", async () => {
@@ -65,5 +67,58 @@ describe("Labs-hosted down pages", () => {
 
     expect(response.status).toBe(204);
     expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");
+  });
+
+  it("serves the API down page on any path when the api host is flipped to Labs", async () => {
+    const response = catchAllLoader(
+      argsFor("https://api.ponti.io/v1/some/endpoint", {
+        headers: { Accept: "application/json" },
+      }),
+    );
+
+    expect(response.status).toBe(503);
+    await expect(response.json()).resolves.toMatchObject({ error: "service_unavailable" });
+  });
+
+  it("serves the Newsboy down page on any path when the newsboy host is flipped to Labs", async () => {
+    const response = catchAllLoader(argsFor("https://newsboy.ponti.io/anywhere"));
+
+    expect(response.status).toBe(200);
+    await expect(response.text()).resolves.toContain("Newsboy is taking a breather");
+  });
+
+  it("keeps normal 404 handling for other hosts on the catch-all", () => {
+    let thrown: unknown;
+    try {
+      catchAllLoader(argsFor("https://ponti.io/no-such-page"));
+    } catch (error) {
+      thrown = error;
+    }
+    expect(thrown).toBeInstanceOf(Response);
+    expect((thrown as Response).status).toBe(404);
+  });
+
+  describe("DOWN_PAGE override", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("reads valid page names case-insensitively", () => {
+      vi.stubEnv("DOWN_PAGE", "API");
+      expect(getDownPageOverride()).toBe("api");
+    });
+
+    it("ignores unset or bogus values", () => {
+      vi.stubEnv("DOWN_PAGE", "everything-is-fine");
+      expect(getDownPageOverride()).toBeNull();
+    });
+
+    it("wins over host routing on the catch-all, even for unknown paths", async () => {
+      vi.stubEnv("DOWN_PAGE", "newsboy");
+      const response = catchAllLoader(argsFor("https://ponti.io/anything-at-all"));
+
+      expect(response.status).toBe(200);
+      await expect(response.text()).resolves.toContain("Newsboy is taking a breather");
+    });
   });
 });
