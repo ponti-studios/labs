@@ -84,7 +84,9 @@ doesn't strand them. Source of truth is this repo:
 
 HTML lives in `app/lib/server/down-pages/*.html` (imported raw by
 `app/routes/down.*.ts`); Newsboy's logo/favicon are static files under
-`public/down/newsboy/`. Covered by `app/routes/down.test.ts`.
+`public/down-assets/newsboy/` (kept out of `public/down/` so the static
+server's directory redirect doesn't shadow the `/down/newsboy` route).
+Covered by `app/routes/down.test.ts`.
 
 Labs serving `/down/*` only helps while Labs itself is up, so the routes
 double as host-based down pages for incident DNS flips:

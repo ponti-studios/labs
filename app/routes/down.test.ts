@@ -33,8 +33,8 @@ describe("Labs-hosted down pages", () => {
 
     expect(response.status).toBe(200);
     expect(body).toContain("Newsboy is taking a breather");
-    expect(body).toContain("/down/newsboy/newsboy-logo.webp");
-    expect(body).toContain("/down/newsboy/favicon.ico");
+    expect(body).toContain("/down-assets/newsboy/newsboy-logo.webp");
+    expect(body).toContain("/down-assets/newsboy/favicon.ico");
   });
 
   it("serves the API down page as HTML to browsers", async () => {
