@@ -400,6 +400,27 @@ export const STUDIO_TRANSLATIONS_EN = {
           "Keep eight toolchains coherent behind one command surface",
         ],
       },
+      soapbox: {
+        name: "Soapbox",
+        shortDescription:
+          "The slides never talk over the presenter. Soapbox keeps them quiet, black and white, and on beat.",
+        solution:
+          "An Astro site that publishes essays at / and full-screen HTML decks under /decks/ — black and white, Geist, Motion, and Lucide, with speaker cues, replayable scenes, and a shared component library every deck builds on.",
+        problem:
+          "Slides built for a room fight a video: walls of text the presenter has to read past, off-brand color, and scenes that sprawl. Soapbox gives every video one strict system instead — one idea per screen, in black and white, with the sentences that matter kept in the speaker cues where only the presenter sees them.",
+        keyFeatures: [
+          "Publish essays at / and decks under /decks/ from one Astro site",
+          "Full-screen scenes with speaker cues (C), replay (R), and a shareable #hash link per scene",
+          "One design law for every deck: black and white, Geist type, and a single sanctioned accent",
+          "A shared stage and component library, so each deck supplies only its cues and scenes",
+          "A series manifest as the single source for the index page, the checks, and the video pipeline",
+        ],
+        technicalChallenges: [
+          "Keeping color out: one accent, sanctioned in advance per deck, with an accent audit at the foot of every deck",
+          "Mirroring the canonical component library into the Astro build without Astro owning it",
+          "Migrating legacy static decks into Astro while keeping the published site a superset, so no page drops on deploy",
+        ],
+      },
       game: {
         name: "Newsboy",
         shortDescription: "A daily word puzzle built around the news you're reading.",

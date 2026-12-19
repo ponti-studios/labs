@@ -349,6 +349,16 @@ const toolbox: Project = {
   github: "https://github.com/ponti-studios/toolbox",
 };
 
+const soapbox: Project = {
+  ...t.projects.entries.soapbox,
+  slug: "soapbox",
+  category: "product",
+  tech: ["Astro", "TypeScript", "React", "Tailwind CSS"],
+  status: "published",
+  github: "https://github.com/charlesponti/soapbox",
+  url: "https://charlesponti.github.io/soapbox/",
+};
+
 const covid: Project = {
   ...t.projects.entries.covid,
   slug: "covid",
@@ -381,6 +391,7 @@ export const projects: Project[] = [
   covid,
   walksgpx,
   toolbox,
+  soapbox,
 ];
 
 // The listing is authored in its display order so the route does not group or sort at render time.
@@ -388,7 +399,7 @@ export const projectSections: ProjectSection[] = [
   {
     category: "product",
     label: t.projects.categoryLabels.product,
-    projects: [game, omiro, thames, still, walksgpx, career, commune, health, earth],
+    projects: [game, omiro, thames, still, walksgpx, career, commune, health, earth, soapbox],
   },
   {
     category: "infrastructure",
